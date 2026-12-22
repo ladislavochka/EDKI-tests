@@ -1,25 +1,10 @@
 # 🛡️ CyberTest — AI-Powered Exam Preparation
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Flask-Backend-000000?style=for-the-badge&logo=flask&logoColor=white](https://img.shields.io/badge/Flask-Backend-000000?style=for-the-badge\&logo=flask\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Google-Gemini_AI-8E75B2?style=for-the-badge&logo=google&logoColor=white](https://img.shields.io/badge/Google-Gemini_AI-8E75B2?style=for-the-badge\&logo=google\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Tailwind_CSS-Frontend-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white](https://img.shields.io/badge/Tailwind_CSS-Frontend-06B6D4?style=for-the-badge\&logo=tailwindcss\&logoColor=white)" />
-\</p>
+<p align="center">   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" />   <img src="https://img.shields.io/badge/Flask-Backend-000000?style=for-the-badge&logo=flask&logoColor=white" />   <img src="https://img.shields.io/badge/Google-Gemini_AI-8E75B2?style=for-the-badge&logo=google&logoColor=white" />   <img src="https://img.shields.io/badge/Tailwind_CSS-Frontend-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" /> </p>
 
-\<p align="center">
-&#x20; \<strong>An intelligent cybersecurity exam preparation platform powered by Google Gemini AI.\</strong>
-&#x20; \<br />
-&#x20; Generate unique tests, evaluate your knowledge, and prepare for Ukraine's Unified State Qualification Exam (ЄДКІ).
-\</p>
+<p align="center">   <strong>An intelligent cybersecurity exam preparation platform powered by Google Gemini AI.</strong>   <br />   Generate unique tests, evaluate your knowledge, and prepare for Ukraine's Unified State Qualification Exam (ЄДКІ). </p>
 
-\<p align="center">
-&#x20; \<a href="#-about-the-project">About\</a> •
-&#x20; \<a href="#-features">Features\</a> •
-&#x20; \<a href="#-technology-stack">Tech Stack\</a> •
-&#x20; \<a href="#-architecture">Architecture\</a> •
-&#x20; \<a href="#-installation--setup">Installation\</a>
-\</p>
+<p align="center">   <a href="#-about-the-project">About</a> •   <a href="#-features">Features</a> •   <a href="#-technology-stack">Tech Stack</a> •   <a href="#-architecture">Architecture</a> •   <a href="#-installation--setup">Installation</a> </p>
 
 ---
 
@@ -362,6 +347,10 @@ Potential directions for further development:
 
 Created to combine cybersecurity expertise, Python development, and Generative AI technologies into one interactive educational platform.
 
-\<p align="center">   \<strong>Built with Python, curiosity, and a passion for cybersecurity. 🛡️\</strong> \</p>
+<p align="center">
+  <strong>Built with Python, curiosity, and a passion for cybersecurity. 🛡️</strong>
+</p>
 
-\<p align="center">   \<sub>© 2026 CyberTest · Educational Project · Specialty 125 — Cybersecurity\</sub> \</p>
+<p align="center">
+  <sub>© 2026 CyberTest · Educational Project · Specialty 125 — Cybersecurity</sub>
+</p>
