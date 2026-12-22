@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberTest | ЄДКІ</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080c18;
+            color: #e2e8f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Фонове світіння */
+        body::before {
+            content: "";
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            top: -250px;
+            left: -200px;
+            background: radial-gradient(circle, rgba(79,70,229,0.18), transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            bottom: -300px;
+            right: -200px;
+            background: radial-gradient(circle, rgba(14,165,233,0.12), transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Основна картка */
+        .main-card {
+            background: rgba(17, 24, 39, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            border-radius: 28px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+            backdrop-filter: blur(20px);
+        }
+
+        /* Логотип */
+        .logo {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 17px;
+            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            box-shadow: 0 8px 30px rgba(99,102,241,0.3);
+            font-size: 26px;
+        }
+
+        /* Картки тематик */
+        .topic-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #192235, #111827);
+            border: 1px solid rgba(148,163,184,0.13);
+            border-radius: 18px;
+            padding: 23px;
+            color: #e2e8f0;
+            text-align: left;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(129,140,248,0.65);
+            background: linear-gradient(145deg, #222e48, #172033);
+            box-shadow: 0 15px 35px rgba(79,70,229,0.13);
+        }
+
+        .topic-card:active {
+            transform: scale(0.98);
+        }
+
+        .topic-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            font-size: 23px;
+            margin-bottom: 17px;
+        }
+
+        .topic-card p {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 7px;
+            line-height: 1.5;
+        }
+
+        /* Кнопки */
+        .primary-btn {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            box-shadow: 0 8px 25px rgba(99,102,241,0.25);
+            transition: all 0.3s ease;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(99,102,241,0.4);
+        }
+
+        .secondary-btn {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #cbd5e1;
+            transition: all 0.2s ease;
+        }
+
+        .secondary-btn:hover {
+            background: #334155;
+            color: white;
+        }
+
+        /* Питання */
+        .question-card {
+            background: linear-gradient(145deg, #172033, #111827);
+            border: 1px solid #29364b;
+            border-radius: 20px;
+            padding: 27px;
+            transition: border-color 0.3s ease;
+        }
+
+        .question-card:hover {
+            border-color: #475569;
+        }
+
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            border-radius: 11px;
+            background: rgba(99,102,241,0.15);
+            color: #a5b4fc;
+            font-size: 14px;
+            font-weight: 800;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        /* Варіанти відповідей */
+        .answer-option {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px 17px;
+            border: 1px solid #29364b;
+            background: rgba(30,41,59,0.5);
+            border-radius: 13px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .answer-option:hover {
+            background: rgba(99,102,241,0.09);
+            border-color: #6366f1;
+        }
+
+        .answer-option:has(input:checked) {
+            background: rgba(99,102,241,0.14);
+            border-color: #818cf8;
+        }
+
+        input[type="radio"] {
+            accent-color: #818cf8;
+            width: 17px;
+            height: 17px;
+            margin-top: 3px;
+            margin-right: 14px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        input[type="radio"]:disabled {
+            cursor: default;
+        }
+
+        .correct-answer {
+            background: rgba(16,185,129,0.12) !important;
+            border-color: #10b981 !important;
+        }
+
+        .wrong-answer {
+            background: rgba(244,63,94,0.12) !important;
+            border-color: #f43f5e !important;
+        }
+
+        /* Пояснення */
+        .explanation-box {
+            background: rgba(16,185,129,0.08);
+            border: 1px solid rgba(16,185,129,0.3);
+            border-radius: 15px;
+        }
+
+        /* Завантаження */
+        .loader {
+            width: 58px;
+            height: 58px;
+            border: 4px solid #29364b;
+            border-top: 4px solid #818cf8;
+            border-right: 4px solid #06b6d4;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Поява елементів */
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Прогрес */
+        .progress-track {
+            height: 5px;
+            background: #29364b;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6366f1, #06b6d4);
+            transition: width 0.3s ease;
+        }
+
+        /* Результат */
+        .result-card {
+            background: linear-gradient(145deg, #1e293b, #111827);
+            border: 1px solid #475569;
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .result-number {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #818cf8, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 640px) {
+            .main-card {
+                border-radius: 20px;
+                padding: 22px;
+            }
+
+            .question-card {
+                padding: 19px;
+            }
+
+            .topic-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body class="p-4 md:p-10">
+
+    <div class="max-w-5xl mx-auto">
+
+        <!-- Шапка -->
+        <header class="flex items-center justify-between mb-8 fade-in">
+            <div class="flex items-center gap-3">
+                <div class="logo">🛡️</div>
+                <div>
+                    <h2 class="font-extrabold text-xl text-white tracking-tight">CyberTest</h2>
+                    <p class="text-xs text-slate-500 tracking-widest uppercase">Exam preparation platform</p>
+                </div>
+            </div>
+
+            <div class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full border border-emerald-500/20 bg-emerald-500/5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span class="text-xs text-emerald-400 font-semibold">Система активна</span>
+            </div>
+        </header>
+
+        <!-- Основна картка -->
+        <main class="main-card p-6 md:p-10 fade-in">
+
+            <!-- Вибір теми -->
+            <div id="topicSelection">
+
+                <div class="text-center mb-10">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-5">
+                        <span>✦</span> AI Powered Testing
+                    </div>
+
+                    <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">
+                        Тренажер <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">ЄДКІ</span>
+                    </h1>
+
+                    <p class="text-slate-400 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+                        Перевір свої знання, вдосконалюй навички та підготуйся до державного іспиту з кібербезпеки.
+                    </p>
+
+                    <div class="flex justify-center gap-6 mt-7">
+                        <div class="text-center">
+                            <p class="text-2xl font-extrabold text-white">06</p>
+                            <p class="text-xs text-slate-500 mt-1">Розділів</p>
+                        </div>
+
+                        <div class="w-px bg-slate-700"></div>
+
+                        <div class="text-center">
+                            <p class="text-2xl font-extrabold text-white">05</p>
+                            <p class="text-xs text-slate-500 mt-1">Питань у тесті</p>
+                        </div>
+
+                        <div class="w-px bg-slate-700"></div>
+
+                        <div class="text-center">
+                            <p class="text-2xl font-extrabold text-white">AI</p>
+                            <p class="text-xs text-slate-500 mt-1">Генерація</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between mb-5">
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Оберіть напрям підготовки</h2>
+                        <p class="text-sm text-slate-500 mt-1">Оберіть тему, щоб згенерувати тест</p>
+                    </div>
+                    <span class="text-xs text-slate-500 hidden sm:block">01 / 06</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+                    <button onclick="generateTest('Законодавча та нормативно-правова база України з кібербезпеки')" class="topic-card">
+                        <div class="topic-icon bg-blue-500/15">⚖️</div>
+                        <h3 class="font-bold text-white">Законодавство</h3>
+                        <p>Закони України, нормативна база та НД ТЗІ</p>
+                    </button>
+
+                    <button onclick="generateTest('Безпека мереж, IPsec, веб-безпека та OWASP')" class="topic-card">
+                        <div class="topic-icon bg-indigo-500/15">🌐</div>
+                        <h3 class="font-bold text-white">Безпека мереж та Web</h3>
+                        <p>IPsec, мережеві протоколи, OWASP</p>
+                    </button>
+
+                    <button onclick="generateTest('Криптографічний захист: стандарти України, RSA, гешування')" class="topic-card">
+                        <div class="topic-icon bg-purple-500/15">🔐</div>
+                        <h3 class="font-bold text-white">Криптографія</h3>
+                        <p>RSA, алгоритми шифрування та гешування</p>
+                    </button>
+
+                    <button onclick="generateTest('Технічний захист інформації (ТЗІ) та канали витоку')" class="topic-card">
+                        <div class="topic-icon bg-emerald-500/15">📡</div>
+                        <h3 class="font-bold text-white">Технічний захист</h3>
+                        <p>ТЗІ, канали витоку та захист інформації</p>
+                    </button>
+
+                    <button onclick="generateTest('Управління ризиками, інцидентами та ISO 27000')" class="topic-card">
+                        <div class="topic-icon bg-amber-500/15">📊</div>
+                        <h3 class="font-bold text-white">Ризики та управління</h3>
+                        <p>ISO 27000, інциденти та оцінювання ризиків</p>
+                    </button>
+
+                    <button onclick="generateTest('Операційні системи, бази даних та архітектура')" class="topic-card">
+                        <div class="topic-icon bg-cyan-500/15">💻</div>
+                        <h3 class="font-bold text-white">IT-технології</h3>
+                        <p>Операційні системи, SQL та архітектура</p>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Завантаження -->
+            <div id="loading" class="hidden text-center py-20">
+                <div class="loader mb-7"></div>
+                <h3 class="text-xl font-bold text-white mb-2">Готуємо твій тест...</h3>
+                <p class="text-indigo-300 animate-pulse">AI генерує 5 унікальних питань</p>
+                <p class="text-slate-500 text-sm mt-3">Зазвичай це займає 10–15 секунд</p>
+            </div>
+
+            <!-- Тест -->
+            <div id="quizContainer" class="hidden">
+
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-7">
+                    <div>
+                        <div class="text-xs font-bold text-indigo-400 uppercase tracking-widest mb-2">Тестування</div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-white" id="quizTitle">Ваш тест</h3>
+                    </div>
+
+                    <button onclick="resetQuiz()" class="secondary-btn px-4 py-2.5 rounded-xl text-sm font-semibold">
+                        ← До розділів
+                    </button>
+                </div>
+
+                <div class="mb-8">
+                    <div class="flex justify-between text-xs text-slate-400 mb-2">
+                        <span>Прогрес відповідей</span>
+                        <span id="progressText">0 / 5</span>
+                    </div>
+                    <div class="progress-track">
+                        <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div id="questionsArea" class="space-y-6"></div>
+
+                <div class="mt-10 pt-7 border-t border-slate-700/70 text-center">
+
+                    <button id="checkBtn" onclick="checkAnswers()" class="primary-btn text-white text-base font-bold py-4 px-10 rounded-xl w-full sm:w-auto">
+                        Перевірити результати →
+                    </button>
+
+                    <div id="scoreDisplay" class="hidden mt-7 result-card fade-in">
+                        <div class="text-sm font-bold text-indigo-400 uppercase tracking-widest mb-3">Результат тестування</div>
+                        <div class="result-number" id="scoreNumber"></div>
+                        <p id="scoreMessage" class="text-slate-300 mt-3 text-lg"></p>
+                        <p class="text-slate-500 text-sm mt-2">Перегляньте пояснення до кожного питання вище.</p>
+
+                        <button onclick="resetQuiz()" class="secondary-btn mt-7 px-7 py-3 rounded-xl font-semibold">
+                            Пройти інший тест
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Футер -->
+        <footer class="text-center mt-7 pb-5">
+            <p class="text-slate-600 text-xs">
+                CYBERTEST © 2026 · ПЛАТФОРМА ПІДГОТОВКИ ДО ЄДКІ
+            </p>
+            <p class="text-slate-700 text-xs mt-2">
+                Speciality 125 · Cybersecurity
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        let currentQuizData = [];
+        let isChecked = false;
+
+        async function generateTest(topicName) {
+            document.getElementById('topicSelection').classList.add('hidden');
+            document.getElementById('loading').classList.remove('hidden');
+            document.getElementById('quizContainer').classList.add('hidden');
+            document.getElementById('questionsArea').innerHTML = '';
+            document.getElementById('scoreDisplay').classList.add('hidden');
+            document.getElementById('checkBtn').classList.remove('hidden');
+
+            isChecked = false;
+
+            try {
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ topic: topicName })
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    currentQuizData = JSON.parse(data.test_data);
+                    renderQuiz();
+
+                    document.getElementById('quizTitle').innerText = topicName;
+                    document.getElementById('quizContainer').classList.remove('hidden');
+                } else {
+                    alert('Помилка генерації: ' + data.message);
+                    resetQuiz();
+                }
+
+            } catch (error) {
+                alert("Помилка з'єднання! Переконайтеся, що Python-сервер (app.py) запущено.");
+                resetQuiz();
+            } finally {
+                document.getElementById('loading').classList.add('hidden');
+            }
+        }
+
+        function renderQuiz() {
+            const area = document.getElementById('questionsArea');
+            let html = '';
+
+            currentQuizData.forEach((q, index) => {
+                html += `
+                <div class="question-card fade-in" id="qBlock-${index}">
+
+                    <div class="flex items-start mb-6">
+                        <span class="question-number">${String(index + 1).padStart(2, '0')}</span>
+                        <p class="text-base md:text-lg font-bold text-slate-100 leading-relaxed pt-1">
+                            ${q.question}
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 sm:ml-11">`;
+
+                for (const [letter, text] of Object.entries(q.options)) {
+                    html += `
+                        <label class="answer-option" id="label-${index}-${letter}">
+                            <input type="radio" name="question${index}" value="${letter}" onchange="updateProgress()">
+                            <span class="text-slate-300 text-sm md:text-base leading-relaxed">
+                                <strong class="text-indigo-400 mr-2">${letter})</strong>
+                                ${text}
+                            </span>
+                        </label>`;
+                }
+
+                html += `
+                    </div>
+
+                    <div id="explanation-${index}" class="hidden explanation-box mt-6 p-5">
+                        <p class="font-bold text-emerald-400 mb-3">
+                            ✓ Правильна відповідь: ${q.correct}
+                        </p>
+                        <p class="text-emerald-100/80 text-sm leading-relaxed">
+                            ${q.explanation}
+                        </p>
+                    </div>
+
+                </div>`;
+            });
+
+            area.innerHTML = html;
+            updateProgress();
+        }
+
+        function updateProgress() {
+            if (isChecked) return;
+
+            const answered = currentQuizData.filter((q, index) => {
+                return document.querySelector(`input[name="question${index}"]:checked`);
+            }).length;
+
+            const total = currentQuizData.length;
+            const percent = total ? (answered / total) * 100 : 0;
+
+            document.getElementById('progressText').innerText = `${answered} / ${total}`;
+            document.getElementById('progressBar').style.width = `${percent}%`;
+        }
+
+        function checkAnswers() {
+            if (isChecked) return;
+
+            let score = 0;
+            let answered = 0;
+
+            currentQuizData.forEach((q, index) => {
+                const selectedOption = document.querySelector(`input[name="question${index}"]:checked`);
+                const expDiv = document.getElementById(`explanation-${index}`);
+
+                expDiv.classList.remove('hidden');
+
+                if (selectedOption) {
+                    answered++;
+                    const userVal = selectedOption.value;
+
+                    if (userVal === q.correct) {
+                        score++;
+                        document.getElementById(`label-${index}-${userVal}`).classList.add('correct-answer');
+                    } else {
+                        document.getElementById(`label-${index}-${userVal}`).classList.add('wrong-answer');
+                        document.getElementById(`label-${index}-${q.correct}`).classList.add('correct-answer');
+                    }
+                } else {
+                    document.getElementById(`label-${index}-${q.correct}`).classList.add('correct-answer');
+                }
+            });
+
+            isChecked = true;
+
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.disabled = true;
+            });
+
+            const total = currentQuizData.length;
+            const percent = Math.round((score / total) * 100);
+
+            document.getElementById('progressText').innerText = `${total} / ${total}`;
+            document.getElementById('progressBar').style.width = '100%';
+
+            document.getElementById('scoreNumber').innerText = `${score} / ${total}`;
+            document.getElementById('scoreDisplay').classList.remove('hidden');
+
+            let message = '';
+
+            if (percent === 100) {
+                message = '🏆 Ідеально! Ти чудово знаєш цей матеріал!';
+            } else if (percent >= 80) {
+                message = '🔥 Відмінний результат! Так тримати!';
+            } else if (percent >= 60) {
+                message = '👍 Непогано! Ще трохи практики — і буде краще!';
+            } else {
+                message = '📚 Не зупиняйся! Повтори матеріал і спробуй ще раз.';
+            }
+
+            document.getElementById('scoreMessage').innerText = message;
+            document.getElementById('checkBtn').classList.add('hidden');
+
+            document.getElementById('scoreDisplay').scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+
+        function resetQuiz() {
+            currentQuizData = [];
+            isChecked = false;
+
+            document.getElementById('quizContainer').classList.add('hidden');
+            document.getElementById('loading').classList.add('hidden');
+            document.getElementById('topicSelection').classList.remove('hidden');
+            document.getElementById('questionsArea').innerHTML = '';
+        }
+    </script>
+
+</body>
+</html>
